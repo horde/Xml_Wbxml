@@ -1,6 +1,7 @@
 <?php
+
 /**
- * Copyright 2003-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2003-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -14,37 +15,37 @@ class Horde_Xml_Wbxml
      * 25 July 2001 found at http://www.wapforum.org */
 
     /* From 7.1 Global Tokens. */
-    const GLOBAL_TOKEN_SWITCH_PAGE = 0;  // 0x00
-    const GLOBAL_TOKEN_END = 1;          // 0x01
-    const GLOBAL_TOKEN_ENTITY = 2;       // 0x02
-    const GLOBAL_TOKEN_STR_I = 3;        // 0x03
-    const GLOBAL_TOKEN_LITERAL = 4;      // 0x04
+    public const GLOBAL_TOKEN_SWITCH_PAGE = 0;  // 0x00
+    public const GLOBAL_TOKEN_END = 1;          // 0x01
+    public const GLOBAL_TOKEN_ENTITY = 2;       // 0x02
+    public const GLOBAL_TOKEN_STR_I = 3;        // 0x03
+    public const GLOBAL_TOKEN_LITERAL = 4;      // 0x04
 
-    const GLOBAL_TOKEN_EXT_I_0 = 64;     // 0x40
-    const GLOBAL_TOKEN_EXT_I_1 = 65;     // 0x41
-    const GLOBAL_TOKEN_EXT_I_2 = 66;     // 0x42
-    const GLOBAL_TOKEN_PI = 67;          // 0x43
-    const GLOBAL_TOKEN_LITERAL_C = 68;   // 0x44
+    public const GLOBAL_TOKEN_EXT_I_0 = 64;     // 0x40
+    public const GLOBAL_TOKEN_EXT_I_1 = 65;     // 0x41
+    public const GLOBAL_TOKEN_EXT_I_2 = 66;     // 0x42
+    public const GLOBAL_TOKEN_PI = 67;          // 0x43
+    public const GLOBAL_TOKEN_LITERAL_C = 68;   // 0x44
 
-    const GLOBAL_TOKEN_EXT_T_0 = 128;    // 0x80
-    const GLOBAL_TOKEN_EXT_T_1 = 129;    // 0x81
-    const GLOBAL_TOKEN_EXT_T_2 = 130;    // 0x82
-    const GLOBAL_TOKEN_STR_T = 131;      // 0x83
-    const GLOBAL_TOKEN_LITERAL_A = 132;  // 0x84
+    public const GLOBAL_TOKEN_EXT_T_0 = 128;    // 0x80
+    public const GLOBAL_TOKEN_EXT_T_1 = 129;    // 0x81
+    public const GLOBAL_TOKEN_EXT_T_2 = 130;    // 0x82
+    public const GLOBAL_TOKEN_STR_T = 131;      // 0x83
+    public const GLOBAL_TOKEN_LITERAL_A = 132;  // 0x84
 
-    const GLOBAL_TOKEN_EXT_0 = 192;      // 0xC0
-    const GLOBAL_TOKEN_EXT_1 = 193;      // 0xC1
-    const GLOBAL_TOKEN_EXT_2 = 194;      // 0xC2
-    const GLOBAL_TOKEN_OPAQUE = 195;     // 0xC3
-    const GLOBAL_TOKEN_LITERAL_AC = 196; // 0xC4
+    public const GLOBAL_TOKEN_EXT_0 = 192;      // 0xC0
+    public const GLOBAL_TOKEN_EXT_1 = 193;      // 0xC1
+    public const GLOBAL_TOKEN_EXT_2 = 194;      // 0xC2
+    public const GLOBAL_TOKEN_OPAQUE = 195;     // 0xC3
+    public const GLOBAL_TOKEN_LITERAL_AC = 196; // 0xC4
 
     /* Only default character encodings from J2SE are currently supported. */
-    const CHARSET_US_ASCII = 'US-ASCII';
-    const CHARSET_ISO_8859_1 = 'ISO-8859-1';
-    const CHARSET_UTF_8 = 'UTF-8';
-    const CHARSET_UTF_16BE = 'UTF-16BE';
-    const CHARSET_UTF_16LE = 'UTF-16LE';
-    const CHARSET_UTF_16 = 'UTF-16';
+    public const CHARSET_US_ASCII = 'US-ASCII';
+    public const CHARSET_ISO_8859_1 = 'ISO-8859-1';
+    public const CHARSET_UTF_8 = 'UTF-8';
+    public const CHARSET_UTF_16BE = 'UTF-16BE';
+    public const CHARSET_UTF_16LE = 'UTF-16LE';
+    public const CHARSET_UTF_16 = 'UTF-16';
 
     /**
      * Decoding Multi-byte Integers from Section 5.1
@@ -105,20 +106,20 @@ class Horde_Xml_Wbxml
     public static function getBits($num, $l)
     {
         switch ($num) {
-        case 0:
-            return $l & 127; // 0x7F
+            case 0:
+                return $l & 127; // 0x7F
 
-        case 1:
-            return ($l >> 7) & 127; // 0x7F
+            case 1:
+                return ($l >> 7) & 127; // 0x7F
 
-        case 2:
-            return ($l >> 14) & 127; // 0x7F
+            case 2:
+                return ($l >> 14) & 127; // 0x7F
 
-        case 3:
-            return ($l >> 21) & 127; // 0x7F
+            case 3:
+                return ($l >> 21) & 127; // 0x7F
 
-        case 4:
-            return ($l >> 28) & 127; // 0x7F
+            case 4:
+                return ($l >> 28) & 127; // 0x7F
         }
 
         return 0;
@@ -129,35 +130,35 @@ class Horde_Xml_Wbxml
         /**
          * ADD CHAPTER
          */
-        $DPIString = array(2 => Horde_Xml_Wbxml_Dtd::WML_1_0,
-                           3 => Horde_Xml_Wbxml_Dtd::WTA_1_0,
-                           4 => Horde_Xml_Wbxml_Dtd::WML_1_1,
-                           5 => Horde_Xml_Wbxml_Dtd::SI_1_1,
-                           6 => Horde_Xml_Wbxml_Dtd::SL_1_0,
-                           7 => Horde_Xml_Wbxml_Dtd::CO_1_0,
-                           8 => Horde_Xml_Wbxml_Dtd::CHANNEL_1_1,
-                           9 => Horde_Xml_Wbxml_Dtd::WML_1_2,
-                           10 => Horde_Xml_Wbxml_Dtd::WML_1_3,
-                           11 => Horde_Xml_Wbxml_Dtd::PROV_1_0,
-                           12 => Horde_Xml_Wbxml_Dtd::WTA_WML_1_2,
-                           13 => Horde_Xml_Wbxml_Dtd::CHANNEL_1_2,
+        $DPIString = [2 => Horde_Xml_Wbxml_Dtd::WML_1_0,
+            3 => Horde_Xml_Wbxml_Dtd::WTA_1_0,
+            4 => Horde_Xml_Wbxml_Dtd::WML_1_1,
+            5 => Horde_Xml_Wbxml_Dtd::SI_1_1,
+            6 => Horde_Xml_Wbxml_Dtd::SL_1_0,
+            7 => Horde_Xml_Wbxml_Dtd::CO_1_0,
+            8 => Horde_Xml_Wbxml_Dtd::CHANNEL_1_1,
+            9 => Horde_Xml_Wbxml_Dtd::WML_1_2,
+            10 => Horde_Xml_Wbxml_Dtd::WML_1_3,
+            11 => Horde_Xml_Wbxml_Dtd::PROV_1_0,
+            12 => Horde_Xml_Wbxml_Dtd::WTA_WML_1_2,
+            13 => Horde_Xml_Wbxml_Dtd::CHANNEL_1_2,
 
-                           // Not all SyncML clients know this, so we
-                           // should use the string table.
-                           // 0xFD1 => Horde_Xml_Wbxml_Dtd::SYNCML_1_1,
-                           // These codes are taken from libwbxml wbxml_tables.h:
-                           4049 => Horde_Xml_Wbxml_Dtd::SYNCML_1_0, // 0x0fd1
-                           4050 => Horde_Xml_Wbxml_Dtd::DEVINF_1_0, // 0x0fd2
-                           4051 => Horde_Xml_Wbxml_Dtd::SYNCML_1_1, // 0x0fd3
-                           4052 => Horde_Xml_Wbxml_Dtd::DEVINF_1_1, // 0x0fd4
-                           4609 => Horde_Xml_Wbxml_Dtd::SYNCML_1_2, // 0x1201
-                           //@todo: verify this:
-                           4611 => Horde_Xml_Wbxml_Dtd::DEVINF_1_2  // 0x1203
-// taken from libxml but might be wrong:
-//                           4610 => Horde_Xml_Wbxml_Dtd::DEVINF_1_2, // 0x1202
-//                           4611 => Horde_Xml_Wbxml_Dtd::METINF_1_2  // 0x1203
-                           );
-        return isset($DPIString[$i]) ? $DPIString[$i] : null;
+            // Not all SyncML clients know this, so we
+            // should use the string table.
+            // 0xFD1 => Horde_Xml_Wbxml_Dtd::SYNCML_1_1,
+            // These codes are taken from libwbxml wbxml_tables.h:
+            4049 => Horde_Xml_Wbxml_Dtd::SYNCML_1_0, // 0x0fd1
+            4050 => Horde_Xml_Wbxml_Dtd::DEVINF_1_0, // 0x0fd2
+            4051 => Horde_Xml_Wbxml_Dtd::SYNCML_1_1, // 0x0fd3
+            4052 => Horde_Xml_Wbxml_Dtd::DEVINF_1_1, // 0x0fd4
+            4609 => Horde_Xml_Wbxml_Dtd::SYNCML_1_2, // 0x1201
+            //@todo: verify this:
+            4611 => Horde_Xml_Wbxml_Dtd::DEVINF_1_2,  // 0x1203
+            // taken from libxml but might be wrong:
+            //                           4610 => Horde_Xml_Wbxml_Dtd::DEVINF_1_2, // 0x1202
+            //                           4611 => Horde_Xml_Wbxml_Dtd::METINF_1_2  // 0x1203
+        ];
+        return $DPIString[$i] ?? null;
     }
 
     public static function getDPIInt($dpi)
@@ -165,36 +166,36 @@ class Horde_Xml_Wbxml
         /**
          * ADD CHAPTER
          */
-        $DPIInt = array(Horde_Xml_Wbxml_Dtd::WML_1_0 => 2,
-                        Horde_Xml_Wbxml_Dtd::WTA_1_0 => 3,
-                        Horde_Xml_Wbxml_Dtd::WML_1_1 => 4,
-                        Horde_Xml_Wbxml_Dtd::SI_1_1 => 5,
-                        Horde_Xml_Wbxml_Dtd::SL_1_0 => 6,
-                        Horde_Xml_Wbxml_Dtd::CO_1_0 => 7,
-                        Horde_Xml_Wbxml_Dtd::CHANNEL_1_1 => 8,
-                        Horde_Xml_Wbxml_Dtd::WML_1_2 => 9,
-                        Horde_Xml_Wbxml_Dtd::WML_1_3 => 10,
-                        Horde_Xml_Wbxml_Dtd::PROV_1_0 => 11,
-                        Horde_Xml_Wbxml_Dtd::WTA_WML_1_2 => 12,
-                        Horde_Xml_Wbxml_Dtd::CHANNEL_1_2 => 13,
+        $DPIInt = [Horde_Xml_Wbxml_Dtd::WML_1_0 => 2,
+            Horde_Xml_Wbxml_Dtd::WTA_1_0 => 3,
+            Horde_Xml_Wbxml_Dtd::WML_1_1 => 4,
+            Horde_Xml_Wbxml_Dtd::SI_1_1 => 5,
+            Horde_Xml_Wbxml_Dtd::SL_1_0 => 6,
+            Horde_Xml_Wbxml_Dtd::CO_1_0 => 7,
+            Horde_Xml_Wbxml_Dtd::CHANNEL_1_1 => 8,
+            Horde_Xml_Wbxml_Dtd::WML_1_2 => 9,
+            Horde_Xml_Wbxml_Dtd::WML_1_3 => 10,
+            Horde_Xml_Wbxml_Dtd::PROV_1_0 => 11,
+            Horde_Xml_Wbxml_Dtd::WTA_WML_1_2 => 12,
+            Horde_Xml_Wbxml_Dtd::CHANNEL_1_2 => 13,
 
-                        // Not all SyncML clients know this, so maybe we
-                        // should use the string table.
-                           // These codes are taken from libwbxml wbxml_tables.h:
-                        Horde_Xml_Wbxml_Dtd::SYNCML_1_0 => 4049,
-                        Horde_Xml_Wbxml_Dtd::DEVINF_1_0 => 4050,
-                        Horde_Xml_Wbxml_Dtd::SYNCML_1_1 => 4051,
-                        Horde_Xml_Wbxml_Dtd::DEVINF_1_1 => 4052,
-                        Horde_Xml_Wbxml_Dtd::SYNCML_1_2 => 4609, // 0x1201
-//                        Horde_Xml_Wbxml_Dtd::DEVINF_1_2 => 4610, // 0x1202
-//                        Horde_Xml_Wbxml_Dtd::METINF_1_2 => 4611  // 0x1203
-                        //@todo: verify this
-                        Horde_Xml_Wbxml_Dtd::DEVINF_1_2 => 4611  // 0x1203
-                        // Horde_Xml_Wbxml_Dtd::SYNCML_1_1 => 0xFD1,
-                        // Horde_Xml_Wbxml_Dtd::DEVINF_1_1 => 0xFD2,
-                        );
+            // Not all SyncML clients know this, so maybe we
+            // should use the string table.
+            // These codes are taken from libwbxml wbxml_tables.h:
+            Horde_Xml_Wbxml_Dtd::SYNCML_1_0 => 4049,
+            Horde_Xml_Wbxml_Dtd::DEVINF_1_0 => 4050,
+            Horde_Xml_Wbxml_Dtd::SYNCML_1_1 => 4051,
+            Horde_Xml_Wbxml_Dtd::DEVINF_1_1 => 4052,
+            Horde_Xml_Wbxml_Dtd::SYNCML_1_2 => 4609, // 0x1201
+            //                        Horde_Xml_Wbxml_Dtd::DEVINF_1_2 => 4610, // 0x1202
+            //                        Horde_Xml_Wbxml_Dtd::METINF_1_2 => 4611  // 0x1203
+            //@todo: verify this
+            Horde_Xml_Wbxml_Dtd::DEVINF_1_2 => 4611,  // 0x1203
+            // Horde_Xml_Wbxml_Dtd::SYNCML_1_1 => 0xFD1,
+            // Horde_Xml_Wbxml_Dtd::DEVINF_1_1 => 0xFD2,
+        ];
 
-        return isset($DPIInt[$dpi]) ? $DPIInt[$dpi] : 0;
+        return $DPIInt[$dpi] ?? 0;
     }
 
     /**
@@ -208,14 +209,14 @@ class Horde_Xml_Wbxml
         /**
          * From http://www.iana.org/assignments/character-sets
          */
-        $charsetString = array(3 => 'US-ASCII',
-                               4 => 'ISO-8859-1',
-                               106 => 'UTF-8',
-                               1013 => 'UTF-16BE',
-                               1014 => 'UTF-16LE',
-                               1015 => 'UTF-16');
+        $charsetString = [3 => 'US-ASCII',
+            4 => 'ISO-8859-1',
+            106 => 'UTF-8',
+            1013 => 'UTF-16BE',
+            1014 => 'UTF-16LE',
+            1015 => 'UTF-16'];
 
-        return isset($charsetString[$cs]) ? $charsetString[$cs] : null;
+        return $charsetString[$cs] ?? null;
     }
 
     /**
@@ -231,13 +232,13 @@ class Horde_Xml_Wbxml
         /**
          * From http://www.iana.org/assignments/character-sets
          */
-        $charsetInt = array('US-ASCII' => 3,
-                            'ISO-8859-1' => 4,
-                            'UTF-8' => 106,
-                            'UTF-16BE' => 1013,
-                            'UTF-16LE' => 1014,
-                            'UTF-16' => 1015);
+        $charsetInt = ['US-ASCII' => 3,
+            'ISO-8859-1' => 4,
+            'UTF-8' => 106,
+            'UTF-16BE' => 1013,
+            'UTF-16LE' => 1014,
+            'UTF-16' => 1015];
 
-        return isset($charsetInt[$cs]) ? $charsetInt[$cs] : null;
+        return $charsetInt[$cs] ?? null;
     }
 }

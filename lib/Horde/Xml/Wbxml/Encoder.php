@@ -1,9 +1,10 @@
 <?php
+
 /**
  * From Binary XML Content Format Specification Version 1.3, 25 July 2001
  * found at http://www.wapforum.org
  *
- * Copyright 2003-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2003-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -13,7 +14,7 @@
  */
 class Horde_Xml_Wbxml_Encoder extends Horde_Xml_Wbxml_ContentHandler
 {
-    protected $_strings = array();
+    protected $_strings = [];
 
     protected $_stringTable;
 
@@ -23,9 +24,9 @@ class Horde_Xml_Wbxml_Encoder extends Horde_Xml_Wbxml_ContentHandler
 
     protected $_output = '';
 
-    protected $_uris = array();
+    protected $_uris = [];
 
-    protected $_uriNums = array();
+    protected $_uriNums = [];
 
     protected $_currentURI;
 
@@ -77,12 +78,14 @@ class Horde_Xml_Wbxml_Encoder extends Horde_Xml_Wbxml_ContentHandler
 
         if (!xml_parse($this->_parser, $xml)) {
             throw new Horde_Xml_Wbxml_Exception(
-                sprintf('XML error: %s at line %d',
-                        xml_error_string(xml_get_error_code($this->_parser)),
-                        xml_get_current_line_number($this->_parser)));
+                sprintf(
+                    'XML error: %s at line %d',
+                    xml_error_string(xml_get_error_code($this->_parser)),
+                    xml_get_current_line_number($this->_parser)
+                )
+            );
         }
 
-        xml_parser_free($this->_parser);
 
         return $this->_output;
     }
@@ -174,7 +177,7 @@ class Horde_Xml_Wbxml_Encoder extends Horde_Xml_Wbxml_ContentHandler
 
     public function writeStringTable($strings, $charset, $stringTable)
     {
-        $stringBytes = array();
+        $stringBytes = [];
         $count = 0;
         foreach ($strings as $str) {
             $bytes = $this->_getBytes($str, $charset);
@@ -211,7 +214,7 @@ class Horde_Xml_Wbxml_Encoder extends Horde_Xml_Wbxml_ContentHandler
     {
         $nbytes = strlen($string);
 
-        $bytes = array();
+        $bytes = [];
         for ($i = 0; $i < $nbytes; $i++) {
             $bytes[] = $string[$i];
         }
@@ -224,13 +227,13 @@ class Horde_Xml_Wbxml_Encoder extends Horde_Xml_Wbxml_ContentHandler
         $parts = explode(':', $tag);
         $name = array_pop($parts);
         $uri = implode(':', $parts);
-        return array($uri, $name);
+        return [$uri, $name];
     }
 
     /**
      * @throws Horde_Xml_Wbxml_Exception
      */
-    public function startElement($uri, $name, $attributes = array())
+    public function startElement($uri, $name, $attributes = [])
     {
         if ($this->_subParser == null) {
             if (!$this->_hasWrittenHeader) {
@@ -253,8 +256,8 @@ class Horde_Xml_Wbxml_Encoder extends Horde_Xml_Wbxml_ContentHandler
 
     protected function _startElement($parser, $tag, $attributes)
     {
-        list($uri, $name) = $this->_splitURI($tag);
-        if (in_array(Horde_String::lower($uri), array('syncml:metinf', 'syncml:devinf'))) {
+        [$uri, $name] = $this->_splitURI($tag);
+        if (in_array(Horde_String::lower($uri), ['syncml:metinf', 'syncml:devinf'])) {
             $uri .= '1.' . $this->getVersion();
         }
         $this->startElement($uri, $name, $attributes);
@@ -385,8 +388,10 @@ class Horde_Xml_Wbxml_Encoder extends Horde_Xml_Wbxml_ContentHandler
             if ($this->_subParserStack == 0) {
                 $this->_output .= chr(Horde_Xml_Wbxml::GLOBAL_TOKEN_OPAQUE);
 
-                Horde_Xml_Wbxml::intToMBUInt32($this->_output,
-                                         strlen($this->_subParser->getOutput()));
+                Horde_Xml_Wbxml::intToMBUInt32(
+                    $this->_output,
+                    strlen($this->_subParser->getOutput())
+                );
                 $this->_output .= $this->_subParser->getOutput();
 
                 $this->_subParser = null;
@@ -396,7 +401,7 @@ class Horde_Xml_Wbxml_Encoder extends Horde_Xml_Wbxml_ContentHandler
 
     protected function _endElement($parser, $tag)
     {
-        list($uri, $name) = $this->_splitURI($tag);
+        [$uri, $name] = $this->_splitURI($tag);
         $this->endElement($uri, $name);
     }
 

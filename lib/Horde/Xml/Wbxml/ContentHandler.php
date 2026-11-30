@@ -1,9 +1,10 @@
 <?php
+
 /**
  * From Binary XML Content Format Specification Version 1.3, 25 July 2001
  * found at http://www.wapforum.org
  *
- * Copyright 2003-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2003-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -64,7 +65,7 @@ class Horde_Xml_Wbxml_ContentHandler
         return strlen($this->_output);
     }
 
-    public function startElement($uri, $element, $attrs = array())
+    public function startElement($uri, $element, $attrs = [])
     {
         $this->_output .= '<' . $element;
 
