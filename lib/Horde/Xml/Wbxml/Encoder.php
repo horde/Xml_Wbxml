@@ -68,13 +68,12 @@ class Horde_Xml_Wbxml_Encoder extends Horde_Xml_Wbxml_ContentHandler
     public function encode($xml)
     {
         // Create the XML parser and set method references.
+        // TODO (FRAMEWORK_7_0): replace the callback-based xml_parser with
+        // XMLReader to stream the input.
         $this->_parser = xml_parser_create_ns($this->_charset);
-        xml_set_object($this->_parser, $this);
         xml_parser_set_option($this->_parser, XML_OPTION_CASE_FOLDING, false);
-        xml_set_element_handler($this->_parser, '_startElement', '_endElement');
-        xml_set_character_data_handler($this->_parser, '_characters');
-        xml_set_processing_instruction_handler($this->_parser, '');
-        xml_set_external_entity_ref_handler($this->_parser, '');
+        xml_set_element_handler($this->_parser, $this->_startElement(...), $this->_endElement(...));
+        xml_set_character_data_handler($this->_parser, $this->_characters(...));
 
         if (!xml_parse($this->_parser, $xml)) {
             throw new Horde_Xml_Wbxml_Exception(
